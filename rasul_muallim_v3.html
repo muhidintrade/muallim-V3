@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ar-Rasul Al-Mu'allim · Skill Tracker v3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --emerald:      #0F6E56;
+  --emerald-deep: #085041;
+  --emerald-mid:  #1D9E75;
+  --emerald-pale: #E1F5EE;
+  --emerald-soft: #9FE1CB;
+  --cream:        #FAF8F3;
+  --cream-dark:   #F0EBE0;
+  --ink:          #1C1A17;
+  --ink-mid:      #3D3930;
+  --ink-soft:     #7A7469;
+  --gold:         #C8922A;
+  --gold-pale:    #FBF0D8;
+
+  --niat-bg:     #EEEDFE; --niat-mid: #7F77DD; --niat-deep: #26215C; --niat-done: #534AB7;
+  --tegur-bg:    #E1F5EE; --tegur-mid: #5DCAA5; --tegur-deep: #04342C; --tegur-done: #0F6E56;
+  --dialog-bg:   #FAEEDA; --dialog-mid: #EF9F27; --dialog-deep: #412402; --dialog-done: #854F0B;
+  --metode-bg:   #FAECE7; --metode-mid: #D85A30; --metode-deep: #4A1B0C; --metode-done: #993C1D;
+  --waktu-bg:    #FBEAF0; --waktu-mid:  #D4537E; --waktu-deep:  #4B1528; --waktu-done:  #993556;
+
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── PAGE LAYOUT ─────────────────────────────────── */
+.page {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 0 16px 80px;
+}
+
+/* ── HERO ─────────────────────────────────────────── */
+.hero {
+  position: relative;
+  background: linear-gradient(145deg, #0A5040 0%, #0F6E56 55%, #1D9E75 100%);
+  border-radius: 0 0 var(--radius-xl) var(--radius-xl);
+  padding: 52px 28px 40px;
+  overflow: hidden;
+  margin: 0 -16px 28px;
+}
+
+.hero-geo {
+  position: absolute; inset: 0; opacity: 0.12;
+  background-image:
+    radial-gradient(circle at 85% 20%, #9FE1CB 0%, transparent 45%),
+    radial-gradient(circle at 10% 80%, #E1F5EE 0%, transparent 40%);
+}
+
+.hero-pattern {
+  position: absolute; inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%239FE1CB' fill-opacity='0.07'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-inner { position: relative; z-index: 1; }
+
+.hero-tag {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.25);
+  color: #C8EEE0; font-size: 12px; font-weight: 500; letter-spacing: 0.5px;
+  padding: 6px 14px; border-radius: 50px; margin-bottom: 18px;
+  backdrop-filter: blur(4px);
+}
+
+.hero-tag-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--emerald-soft);
+  animation: pulse-dot 2s ease-in-out infinite;
+}
+
+@keyframes pulse-dot {
+  0%,100% { opacity:1; transform:scale(1); }
+  50% { opacity:0.5; transform:scale(1.4); }
+}
+
+.hero-title {
+  font-family: 'Lora', Georgia, serif;
+  font-size: clamp(22px, 5vw, 32px); font-weight: 600;
+  color: #fff; line-height: 1.25; margin-bottom: 10px; letter-spacing: -0.3px;
+}
+
+.hero-arabic {
+  font-family: 'Amiri', serif;
+  font-size: clamp(15px, 3vw, 19px);
+  color: rgba(255,255,255,0.65); margin-bottom: 16px; letter-spacing: 0.5px;
+}
+
+.hero-sub { font-size: 14px; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 12px; max-width: 480px; }
+
+/* Daily quote */
+.daily-quote {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  margin-bottom: 20px;
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.daily-quote:hover { background: rgba(255,255,255,0.15); }
+.daily-quote-label { font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--emerald-soft); margin-bottom: 5px; }
+.daily-quote-text { font-family: 'Lora', serif; font-style: italic; font-size: 13px; color: rgba(255,255,255,0.88); line-height: 1.6; }
+.daily-quote-src { font-size: 11px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+
+/* XP Bar */
+.xp-block { margin-bottom: 16px; }
+.xp-meta { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 8px; }
+.xp-label { font-size: 13px; color: rgba(255,255,255,0.8); font-weight: 500; }
+.xp-pct { font-size: 18px; font-weight: 600; color: #fff; }
+.xp-track { height: 8px; background: rgba(255,255,255,0.2); border-radius: 8px; overflow: hidden; }
+.xp-fill {
+  height: 100%; background: linear-gradient(90deg, var(--emerald-soft), #fff);
+  border-radius: 8px; transition: width 0.8s cubic-bezier(.4,0,.2,1); position: relative;
+}
+.xp-fill::after {
+  content: ''; position: absolute; right: 0; top: 0; bottom: 0;
+  width: 24px; background: rgba(255,255,255,0.5); filter: blur(4px);
+}
+.xp-next-rank { font-size: 11px; color: rgba(255,255,255,0.55); margin-top: 6px; }
+
+/* Rank badge */
+.rank-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+  padding: 8px 16px; border-radius: 50px; color: #fff; font-size: 14px; font-weight: 500;
+  backdrop-filter: blur(4px); transition: all 0.3s;
+}
+.rank-star { font-size: 16px; }
+
+/* ── SEARCH BAR ───────────────────────────────────── */
+.search-wrap {
+  position: relative; margin-bottom: 16px;
+}
+.search-input {
+  width: 100%; padding: 12px 16px 12px 44px;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--cream-dark);
+  background: #fff; font-family: 'DM Sans', sans-serif;
+  font-size: 14px; color: var(--ink); outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.search-input:focus { border-color: var(--emerald-mid); box-shadow: 0 0 0 3px rgba(29,158,117,0.12); }
+.search-input::placeholder { color: var(--ink-soft); }
+.search-icon {
+  position: absolute; left: 14px; top: 50%; transform: translateY(-50%);
+  color: var(--ink-soft); pointer-events: none; font-size: 16px;
+}
+.search-clear {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: var(--cream-dark); border: none; border-radius: 50%;
+  width: 22px; height: 22px; font-size: 12px; cursor: pointer;
+  display: none; align-items: center; justify-content: center; color: var(--ink-soft);
+  transition: background 0.15s;
+}
+.search-clear:hover { background: #e0dbd0; }
+.search-clear.visible { display: flex; }
+
+/* ── TODAY FOCUS SECTION ─────────────────────────── */
+.focus-section {
+  background: linear-gradient(135deg, #FBF0D8 0%, #FFF8EC 100%);
+  border: 1.5px solid #FAC775;
+  border-radius: var(--radius-lg);
+  padding: 18px 20px;
+  margin-bottom: 20px;
+  display: none;
+}
+.focus-section.has-items { display: block; }
+.focus-title {
+  font-size: 13px; font-weight: 600; color: #633806;
+  display: flex; align-items: center; gap: 7px; margin-bottom: 12px;
+}
+.focus-card {
+  background: #fff; border-radius: var(--radius-sm);
+  border: 1.5px solid #FAC775; padding: 11px 14px;
+  margin-bottom: 8px; display: flex; align-items: center; gap: 12px;
+}
+.focus-card:last-child { margin-bottom: 0; }
+.focus-card-text { flex: 1; font-size: 13px; color: var(--ink-mid); line-height: 1.4; }
+.focus-card-pill {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.3px;
+  padding: 2px 8px; border-radius: 50px; white-space: nowrap; flex-shrink: 0;
+}
+.focus-remove {
+  background: none; border: none; cursor: pointer;
+  color: #999; font-size: 16px; padding: 2px; line-height: 1;
+  transition: color 0.15s;
+}
+.focus-remove:hover { color: #d85a30; }
+
+/* ── STATS GRID ──────────────────────────────────── */
+.stats-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr);
+  gap: 10px; margin-bottom: 24px;
+}
+.stat-card {
+  border-radius: var(--radius-md); padding: 14px 12px 12px;
+  text-align: center; position: relative; overflow: hidden;
+  transition: transform 0.18s; cursor: default;
+}
+.stat-card:hover { transform: translateY(-2px); }
+.stat-card.s-all { background: #EEEDFE; }
+.stat-card.s-beg { background: #E6F1FB; }
+.stat-card.s-mid { background: #FAEEDA; }
+.stat-card.s-adv { background: #EAF3DE; }
+.stat-icon { font-size: 20px; margin-bottom: 6px; display: block; }
+.stat-num {
+  font-size: clamp(18px, 4vw, 24px); font-weight: 600;
+  line-height: 1; margin-bottom: 4px; display: block;
+}
+.stat-card.s-all .stat-num { color: #3C3489; }
+.stat-card.s-beg .stat-num { color: #0C447C; }
+.stat-card.s-mid .stat-num { color: #633806; }
+.stat-card.s-adv .stat-num { color: #27500A; }
+.stat-lbl { font-size: 10px; font-weight: 500; letter-spacing: 0.4px; text-transform: uppercase; }
+.stat-card.s-all .stat-lbl { color: #534AB7; }
+.stat-card.s-beg .stat-lbl { color: #185FA5; }
+.stat-card.s-mid .stat-lbl { color: #854F0B; }
+.stat-card.s-adv .stat-lbl { color: #3B6D11; }
+
+/* ── PILLAR PILLS ─────────────────────────────────── */
+.section-title { font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; color: var(--ink-soft); margin-bottom: 10px; }
+.pillar-scroll {
+  display: flex; gap: 8px; overflow-x: auto; margin-bottom: 24px;
+  padding-bottom: 4px; scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.pillar-scroll::-webkit-scrollbar { display: none; }
+.pill {
+  font-size: 13px; font-weight: 500; padding: 9px 18px; border-radius: 50px;
+  border: 1.5px solid transparent; cursor: pointer; transition: all 0.18s ease;
+  white-space: nowrap; outline: none; line-height: 1; flex-shrink: 0;
+  scroll-snap-align: start;
+}
+.pill:hover { transform: translateY(-1px); }
+.pill:active { transform: scale(0.97); }
+.pill-niat   { background:#EEEDFE; color:#534AB7; border-color:#C4C0F1; }
+.pill-tegur  { background:#E1F5EE; color:#0F6E56; border-color:#9FE1CB; }
+.pill-dialog { background:#FAEEDA; color:#854F0B; border-color:#FAC775; }
+.pill-metode { background:#FAECE7; color:#993C1D; border-color:#F0997B; }
+.pill-waktu  { background:#FBEAF0; color:#993556; border-color:#F4C0D1; }
+.pill-all    { background:#F1EFE8; color:#444441; border-color:#C8C5BB; }
+.pill-niat.active-pill   { background:#534AB7; color:#fff; border-color:#534AB7; box-shadow: 0 4px 12px rgba(83,74,183,0.35); }
+.pill-tegur.active-pill  { background:#0F6E56; color:#fff; border-color:#0F6E56; box-shadow: 0 4px 12px rgba(15,110,86,0.35); }
+.pill-dialog.active-pill { background:#854F0B; color:#fff; border-color:#854F0B; box-shadow: 0 4px 12px rgba(133,79,11,0.35); }
+.pill-metode.active-pill { background:#993C1D; color:#fff; border-color:#993C1D; box-shadow: 0 4px 12px rgba(153,60,29,0.35); }
+.pill-waktu.active-pill  { background:#993556; color:#fff; border-color:#993556; box-shadow: 0 4px 12px rgba(153,53,86,0.35); }
+.pill-all.active-pill    { background:#444441; color:#fff; border-color:#444441; box-shadow: 0 4px 12px rgba(68,68,65,0.3); }
+
+/* ── SECTION ──────────────────────────────────────── */
+.section-wrap { margin-bottom: 28px; }
+.section-head { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+.section-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+.section-name { font-size: 16px; font-weight: 600; color: var(--ink); flex: 1; }
+.section-count { font-size: 13px; color: var(--ink-soft); font-weight: 500; }
+.section-bar { width: 80px; height: 5px; background: var(--cream-dark); border-radius: 4px; overflow: hidden; }
+.section-fill { height: 100%; border-radius: 4px; transition: width 0.5s ease; }
+.section-complete-badge {
+  font-size: 10px; font-weight: 600; letter-spacing: 0.3px;
+  padding: 3px 9px; border-radius: 50px; background: #C8EEE0; color: #04342C;
+  animation: popIn 0.3s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes popIn { from { opacity:0; transform: scale(0.7); } to { opacity:1; transform: scale(1); } }
+
+/* ── CARD ─────────────────────────────────────────── */
+.cp-card {
+  border-radius: var(--radius-md); border: 1.5px solid transparent;
+  padding: 16px; margin-bottom: 10px; cursor: pointer;
+  transition: all 0.22s ease; position: relative;
+}
+.cp-card:hover { transform: translateY(-2px); }
+.cp-card.state-open { border-radius: var(--radius-md) var(--radius-md) 0 0; margin-bottom: 0; }
+.cp-card.niat-card   { background: var(--niat-bg);   border-color: #C4C0F1; }
+.cp-card.tegur-card  { background: var(--tegur-bg);  border-color: #9FE1CB; }
+.cp-card.dialog-card { background: var(--dialog-bg); border-color: #FAC775; }
+.cp-card.metode-card { background: var(--metode-bg); border-color: #F0997B; }
+.cp-card.waktu-card  { background: var(--waktu-bg);  border-color: #F4C0D1; }
+.cp-card.niat-card.done-card   { background: var(--niat-mid);   border-color: var(--niat-done); }
+.cp-card.tegur-card.done-card  { background: var(--tegur-mid);  border-color: var(--tegur-done); }
+.cp-card.dialog-card.done-card { background: var(--dialog-mid); border-color: var(--dialog-done); }
+.cp-card.metode-card.done-card { background: var(--metode-mid); border-color: var(--metode-done); }
+.cp-card.waktu-card.done-card  { background: var(--waktu-mid);  border-color: var(--waktu-done); }
+.cp-card.bookmarked-card { outline: 2px dashed #EF9F27; outline-offset: 2px; }
+
+.cp-top { display: flex; align-items: flex-start; gap: 13px; }
+
+/* checkbox */
+.cp-check {
+  width: 26px; height: 26px; border-radius: 8px; border: 2px solid;
+  flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+  transition: all 0.2s ease; margin-top: 1px;
+}
+.niat-card   .cp-check { border-color: var(--niat-mid); }
+.tegur-card  .cp-check { border-color: var(--tegur-mid); }
+.dialog-card .cp-check { border-color: var(--dialog-mid); }
+.metode-card .cp-check { border-color: var(--metode-mid); }
+.waktu-card  .cp-check { border-color: var(--waktu-mid); }
+.niat-card.done-card   .cp-check { background: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.5); }
+.tegur-card.done-card  .cp-check { background: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.5); }
+.dialog-card.done-card .cp-check { background: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.5); }
+.metode-card.done-card .cp-check { background: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.5); }
+.waktu-card.done-card  .cp-check { background: rgba(255,255,255,0.3); border-color: rgba(255,255,255,0.5); }
+.check-svg { display:none; width:14px; height:14px; }
+.done-card .check-svg { display:block; }
+.check-svg path { stroke: #fff; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+
+/* card body */
+.cp-body { flex: 1; min-width: 0; }
+.cp-meta-row { display: flex; align-items: center; gap: 8px; margin-bottom: 5px; flex-wrap: wrap; }
+.cp-num { font-size: 11px; font-weight: 600; opacity: 0.55; letter-spacing: 0.3px; }
+.niat-card   .cp-num { color: var(--niat-deep); }
+.tegur-card  .cp-num { color: var(--tegur-deep); }
+.dialog-card .cp-num { color: var(--dialog-deep); }
+.metode-card .cp-num { color: var(--metode-deep); }
+.waktu-card  .cp-num { color: var(--waktu-deep); }
+.done-card   .cp-num { color: rgba(255,255,255,0.7); }
+.cp-title { font-size: clamp(14px, 2.5vw, 15px); font-weight: 500; line-height: 1.4; }
+.niat-card   .cp-title { color: var(--niat-deep); }
+.tegur-card  .cp-title { color: var(--tegur-deep); }
+.dialog-card .cp-title { color: var(--dialog-deep); }
+.metode-card .cp-title { color: var(--metode-deep); }
+.waktu-card  .cp-title { color: var(--waktu-deep); }
+.done-card   .cp-title { color: #fff; }
+
+/* level chip */
+.lvl-chip { font-size: 10px; font-weight: 600; letter-spacing: 0.3px; padding: 3px 9px; border-radius: 50px; white-space: nowrap; }
+.lvl-beg { background:#B5D4F4; color:#042C53; }
+.lvl-mid { background:#FAC775; color:#412402; }
+.lvl-adv { background:#C0DD97; color:#173404; }
+.done-card .lvl-beg, .done-card .lvl-mid, .done-card .lvl-adv { background:rgba(0,0,0,0.2); color:rgba(255,255,255,0.9); }
+
+/* card actions row */
+.cp-actions {
+  display: flex; gap: 6px; margin-left: auto; align-items: center; flex-shrink: 0;
+}
+.bookmark-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 15px; padding: 4px; border-radius: 6px;
+  transition: transform 0.15s, opacity 0.15s; opacity: 0.4;
+  line-height: 1;
+}
+.bookmark-btn:hover { opacity: 0.8; transform: scale(1.15); }
+.bookmark-btn.active { opacity: 1; }
+.done-card .bookmark-btn { opacity: 0.6; }
+.done-card .bookmark-btn.active { opacity: 1; }
+
+/* ── DETAIL PANEL ─────────────────────────────────── */
+.cp-detail {
+  border-radius: 0 0 var(--radius-md) var(--radius-md);
+  border: 1.5px solid transparent; border-top: none;
+  padding: 0 16px 18px; margin-bottom: 10px;
+  animation: slideDown 0.22s ease;
+}
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.niat-detail   { background: var(--niat-bg);   border-color: #C4C0F1; }
+.tegur-detail  { background: var(--tegur-bg);  border-color: #9FE1CB; }
+.dialog-detail { background: var(--dialog-bg); border-color: #FAC775; }
+.metode-detail { background: var(--metode-bg); border-color: #F0997B; }
+.waktu-detail  { background: var(--waktu-bg);  border-color: #F4C0D1; }
+.cp-divider { height: 1px; background: rgba(0,0,0,0.08); margin-bottom: 16px; }
+.hadis-block { display: flex; gap: 12px; margin-bottom: 14px; align-items: flex-start; }
+.hadis-icon { width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 16px; }
+.niat-card   .hadis-icon { background: rgba(83,74,183,0.12); }
+.tegur-card  .hadis-icon { background: rgba(15,110,86,0.12); }
+.dialog-card .hadis-icon { background: rgba(133,79,11,0.12); }
+.metode-card .hadis-icon { background: rgba(153,60,29,0.12); }
+.waktu-card  .hadis-icon { background: rgba(153,53,86,0.12); }
+.done-card .hadis-icon   { background: rgba(255,255,255,0.2); }
+.cp-hadis { font-family: 'Lora', Georgia, serif; font-size: 13px; font-style: italic; line-height: 1.65; flex: 1; }
+.niat-card   .cp-hadis { color: var(--niat-deep); }
+.tegur-card  .cp-hadis { color: var(--tegur-deep); }
+.dialog-card .cp-hadis { color: var(--dialog-deep); }
+.metode-card .cp-hadis { color: var(--metode-deep); }
+.waktu-card  .cp-hadis { color: var(--waktu-deep); }
+.done-card   .cp-hadis { color: rgba(255,255,255,0.88); }
+.action-box { border-radius: 12px; padding: 13px 15px; margin-bottom: 14px; }
+.niat-card   .action-box { background: rgba(83,74,183,0.08); }
+.tegur-card  .action-box { background: rgba(15,110,86,0.08); }
+.dialog-card .action-box { background: rgba(133,79,11,0.08); }
+.metode-card .action-box { background: rgba(153,60,29,0.08); }
+.waktu-card  .action-box { background: rgba(153,53,86,0.08); }
+.done-card   .action-box { background: rgba(255,255,255,0.12); }
+.action-label { font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+.niat-card   .action-label { color: var(--niat-done); }
+.tegur-card  .action-label { color: var(--tegur-done); }
+.dialog-card .action-label { color: var(--dialog-done); }
+.metode-card .action-label { color: var(--metode-done); }
+.waktu-card  .action-label { color: var(--waktu-done); }
+.done-card   .action-label { color: rgba(255,255,255,0.7); }
+.action-text { font-size: 13.5px; line-height: 1.65; }
+.niat-card   .action-text { color: var(--niat-deep); }
+.tegur-card  .action-text { color: var(--tegur-deep); }
+.dialog-card .action-text { color: var(--dialog-deep); }
+.metode-card .action-text { color: var(--metode-deep); }
+.waktu-card  .action-text { color: var(--waktu-deep); }
+.done-card   .action-text { color: rgba(255,255,255,0.85); }
+
+/* ── NOTES ───────────────────────────────────────── */
+.notes-box { margin-bottom: 14px; }
+.notes-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+  margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
+}
+.niat-card   .notes-label { color: var(--niat-done); }
+.tegur-card  .notes-label { color: var(--tegur-done); }
+.dialog-card .notes-label { color: var(--dialog-done); }
+.metode-card .notes-label { color: var(--metode-done); }
+.waktu-card  .notes-label { color: var(--waktu-done); }
+.done-card   .notes-label { color: rgba(255,255,255,0.7); }
+.notes-textarea {
+  width: 100%; min-height: 72px; padding: 10px 12px;
+  border-radius: 10px; border: 1.5px solid rgba(0,0,0,0.1);
+  font-family: 'DM Sans', sans-serif; font-size: 13px; line-height: 1.6;
+  color: var(--ink); resize: vertical; outline: none;
+  transition: border-color 0.2s;
+  background: rgba(255,255,255,0.6);
+}
+.done-card .notes-textarea { background: rgba(255,255,255,0.15); color: #fff; border-color: rgba(255,255,255,0.25); }
+.done-card .notes-textarea::placeholder { color: rgba(255,255,255,0.4); }
+.notes-textarea:focus { border-color: rgba(0,0,0,0.25); }
+.done-card .notes-textarea:focus { border-color: rgba(255,255,255,0.5); }
+.notes-textarea::placeholder { color: #aaa; }
+
+/* detail bottom row */
+.detail-bottom { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.mark-btn {
+  display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px;
+  border-radius: 50px; border: none; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 600; cursor: pointer; transition: all 0.18s;
+  letter-spacing: 0.2px;
+}
+.mark-btn:hover { transform: translateY(-1px); opacity: 0.9; }
+.mark-btn:active { transform: scale(0.97); }
+.niat-card   .mark-btn { background: var(--niat-done);   color: #fff; }
+.tegur-card  .mark-btn { background: var(--tegur-done);  color: #fff; }
+.dialog-card .mark-btn { background: var(--dialog-done); color: #fff; }
+.metode-card .mark-btn { background: var(--metode-done); color: #fff; }
+.waktu-card  .mark-btn { background: var(--waktu-done);  color: #fff; }
+.done-card   .mark-btn { background: rgba(255,255,255,0.2); color: #fff; border: 1px solid rgba(255,255,255,0.4); }
+.undo-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 10px 16px;
+  border-radius: 50px; border: 1.5px solid rgba(255,255,255,0.4);
+  background: transparent; font-family: 'DM Sans', sans-serif;
+  font-size: 12px; font-weight: 500; cursor: pointer; color: rgba(255,255,255,0.8);
+  transition: all 0.18s;
+}
+.undo-btn:hover { background: rgba(255,255,255,0.15); }
+
+/* ── LEVEL PROGRESS ───────────────────────────────── */
+.levels-section {
+  background: #fff; border-radius: var(--radius-lg);
+  padding: 22px 24px; margin-bottom: 20px; border: 1px solid var(--cream-dark);
+}
+.levels-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 18px; display: flex; align-items: center; gap: 8px; }
+.lvl-row { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.lvl-row:last-child { margin-bottom: 0; }
+.lvl-icon { font-size: 18px; width: 26px; text-align: center; }
+.lvl-name { font-size: 14px; font-weight: 500; width: 80px; flex-shrink: 0; }
+.lvl-track { flex: 1; height: 8px; background: var(--cream-dark); border-radius: 6px; overflow: hidden; }
+.lvl-fill { height: 100%; border-radius: 6px; transition: width 0.5s cubic-bezier(.4,0,.2,1); }
+.lvl-stat { font-size: 13px; color: var(--ink-soft); font-weight: 500; width: 60px; text-align: right; white-space: nowrap; }
+
+/* ── SHARE SECTION ────────────────────────────────── */
+.share-section {
+  background: #fff; border-radius: var(--radius-lg);
+  padding: 20px 24px; margin-bottom: 20px; border: 1px solid var(--cream-dark);
+}
+.share-title { font-size: 15px; font-weight: 600; color: var(--ink); margin-bottom: 14px; display: flex; align-items: center; gap: 8px; }
+.share-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.share-btn {
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 10px 18px; border-radius: 50px;
+  border: 1.5px solid var(--cream-dark);
+  background: var(--cream); font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500; cursor: pointer;
+  color: var(--ink-mid); transition: all 0.18s;
+}
+.share-btn:hover { border-color: var(--emerald-mid); color: var(--emerald); transform: translateY(-1px); }
+.share-btn:active { transform: scale(0.97); }
+
+/* ── FOOTER ───────────────────────────────────────── */
+.footer {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 16px 0;
+}
+.footer-note { font-size: 12px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+.reset-btn {
+  font-size: 12px; font-family: 'DM Sans', sans-serif;
+  color: var(--ink-soft); background: none; border: none; cursor: pointer;
+  padding: 6px 12px; border-radius: 8px; transition: background 0.15s;
+}
+.reset-btn:hover { background: var(--cream-dark); }
+
+/* ── TOAST ────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 500;
+  padding: 12px 22px; border-radius: 50px; z-index: 999;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), opacity 0.3s;
+  opacity: 0; pointer-events: none; white-space: nowrap;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+/* ── MILESTONE MODAL ──────────────────────────────── */
+.milestone-overlay {
+  position: fixed; inset: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.5); backdrop-filter: blur(6px);
+  opacity: 0; pointer-events: none; transition: opacity 0.3s;
+  padding: 24px;
+}
+.milestone-overlay.show { opacity: 1; pointer-events: all; }
+.milestone-box {
+  background: linear-gradient(145deg, #0A5040, #0F6E56, #1D9E75);
+  border-radius: var(--radius-xl); padding: 40px 32px; text-align: center;
+  max-width: 340px; width: 100%; position: relative; overflow: hidden;
+  transform: scale(0.85); transition: transform 0.4s cubic-bezier(.34,1.56,.64,1);
+  box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+}
+.milestone-overlay.show .milestone-box { transform: scale(1); }
+.milestone-star { font-size: 56px; display: block; margin-bottom: 12px; animation: starPop 0.5s cubic-bezier(.34,1.56,.64,1) 0.2s both; }
+@keyframes starPop { from { transform: scale(0) rotate(-30deg); } to { transform: scale(1) rotate(0); } }
+.milestone-title { font-family: 'Lora', serif; font-size: 22px; color: #fff; font-weight: 600; margin-bottom: 8px; }
+.milestone-sub { font-size: 14px; color: rgba(255,255,255,0.75); line-height: 1.6; margin-bottom: 24px; }
+.milestone-close {
+  background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.35);
+  color: #fff; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600;
+  padding: 12px 28px; border-radius: 50px; cursor: pointer; transition: background 0.2s;
+}
+.milestone-close:hover { background: rgba(255,255,255,0.3); }
+.confetti-wrap { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.confetti-dot {
+  position: absolute; width: 8px; height: 8px; border-radius: 2px;
+  animation: confettiFall linear forwards;
+}
+@keyframes confettiFall {
+  0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
+  100% { transform: translateY(350px) rotate(720deg); opacity: 0; }
+}
+
+/* ── ONBOARDING BANNER ────────────────────────────── */
+.onboard-banner {
+  background: linear-gradient(135deg, #EEEDFE, #E8E6FD);
+  border: 1.5px solid #C4C0F1; border-radius: var(--radius-lg);
+  padding: 18px 20px; margin-bottom: 20px;
+  display: flex; gap: 14px; align-items: flex-start;
+}
+.onboard-icon { font-size: 28px; flex-shrink: 0; }
+.onboard-title { font-size: 14px; font-weight: 600; color: var(--niat-deep); margin-bottom: 4px; }
+.onboard-text { font-size: 13px; color: #3C3489; line-height: 1.55; }
+.onboard-dismiss {
+  background: var(--niat-done); color: #fff; border: none; border-radius: 50px;
+  padding: 7px 14px; font-family: 'DM Sans', sans-serif; font-size: 12px;
+  font-weight: 600; cursor: pointer; margin-top: 10px; transition: opacity 0.15s;
+}
+.onboard-dismiss:hover { opacity: 0.85; }
+
+/* ── SEARCH EMPTY STATE ───────────────────────────── */
+.empty-state {
+  text-align: center; padding: 48px 24px; color: var(--ink-soft);
+}
+.empty-state-icon { font-size: 40px; margin-bottom: 12px; }
+.empty-state-text { font-size: 15px; }
+
+/* ── HIGHLIGHT SEARCH MATCH ───────────────────────── */
+mark { background: #FFF3A3; border-radius: 3px; padding: 0 1px; color: inherit; }
+
+/* ── DONE COUNT BADGE in section-head ────────────── */
+.section-all-done { color: var(--emerald); font-size: 13px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-geo"></div>
+    <div class="hero-pattern"></div>
+    <div class="hero-inner">
+      <div class="hero-tag">
+        <span class="hero-tag-dot"></span>
+        Ar-Rasul Al-Mu'allim · Syaikh Abu Ghuddah
+      </div>
+      <div class="hero-title">40 Metode Nabi SAW<br>dalam Mendidik &amp; Menegur</div>
+      <div class="hero-arabic">الرسول المعلم وأساليبه في التعليم</div>
+      <div class="hero-sub">Skill tracker interaktif · Tandai setiap metode setelah kamu praktikkan dalam kehidupan nyata</div>
+
+      <!-- Daily Quote -->
+      <div class="daily-quote" onclick="rotateQuote()" title="Klik untuk kutipan lain">
+        <div class="daily-quote-label">✦ Renungan Hari Ini</div>
+        <div class="daily-quote-text" id="daily-quote-text">—</div>
+        <div class="daily-quote-src" id="daily-quote-src">—</div>
+      </div>
+
+      <div class="xp-block">
+        <div class="xp-meta">
+          <span class="xp-label">Progres perjalanan</span>
+          <span class="xp-pct" id="xp-pct">0%</span>
+        </div>
+        <div class="xp-track"><div class="xp-fill" id="xp-fill" style="width:0%"></div></div>
+        <div class="xp-next-rank" id="xp-next-rank"></div>
+      </div>
+      <div class="rank-badge">
+        <span class="rank-star">⭐</span>
+        <span id="rank-text">Mulai perjalananmu</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ONBOARDING -->
+  <div class="onboard-banner" id="onboard-banner">
+    <div class="onboard-icon">🧭</div>
+    <div>
+      <div class="onboard-title">Mulai dari mana?</div>
+      <div class="onboard-text">Disarankan mulai dari tingkat <strong>Pemula</strong> dulu — pilih satu pilar, praktikkan, lalu tandai selesai. Setiap teguran dan nasihat adalah ladang pahala. 🌿</div>
+      <button class="onboard-dismiss" onclick="dismissOnboard()">Mengerti, ayo mulai!</button>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-grid">
+    <div class="stat-card s-all"><span class="stat-icon">📚</span><span class="stat-num" id="st-all">0/40</span><div class="stat-lbl">Total selesai</div></div>
+    <div class="stat-card s-beg"><span class="stat-icon">🌱</span><span class="stat-num" id="st-beg">0/14</span><div class="stat-lbl">Pemula</div></div>
+    <div class="stat-card s-mid"><span class="stat-icon">🔥</span><span class="stat-num" id="st-mid">0/15</span><div class="stat-lbl">Menengah</div></div>
+    <div class="stat-card s-adv"><span class="stat-icon">✨</span><span class="stat-num" id="st-adv">0/11</span><div class="stat-lbl">Mahir</div></div>
+  </div>
+
+  <!-- TODAY FOCUS -->
+  <div class="focus-section" id="focus-section">
+    <div class="focus-title">🔖 Sedang kamu latih hari ini</div>
+    <div id="focus-list"></div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="search-input" type="text" placeholder="Cari metode, hadis, atau aksi…" oninput="onSearch()">
+    <button class="search-clear" id="search-clear" onclick="clearSearch()">✕</button>
+  </div>
+
+  <!-- PILLAR FILTER -->
+  <div class="section-title">Filter topik</div>
+  <div class="pillar-scroll" id="pillar-row"></div>
+
+  <!-- CARDS -->
+  <div id="main-content"></div>
+
+  <!-- LEVEL PROGRESS -->
+  <div class="levels-section">
+    <div class="levels-title">📊 Progres per tingkat</div>
+    <div class="lvl-row">
+      <span class="lvl-icon">🌱</span>
+      <div class="lvl-name" style="color:#185FA5">Pemula</div>
+      <div class="lvl-track"><div class="lvl-fill" id="lf-beg" style="width:0%;background:linear-gradient(90deg,#5AAEE8,#378ADD)"></div></div>
+      <div class="lvl-stat" id="ls-beg">0 dari 14</div>
+    </div>
+    <div class="lvl-row">
+      <span class="lvl-icon">🔥</span>
+      <div class="lvl-name" style="color:#854F0B">Menengah</div>
+      <div class="lvl-track"><div class="lvl-fill" id="lf-mid" style="width:0%;background:linear-gradient(90deg,#F5BC55,#EF9F27)"></div></div>
+      <div class="lvl-stat" id="ls-mid">0 dari 15</div>
+    </div>
+    <div class="lvl-row">
+      <span class="lvl-icon">✨</span>
+      <div class="lvl-name" style="color:#3B6D11">Mahir</div>
+      <div class="lvl-track"><div class="lvl-fill" id="lf-adv" style="width:0%;background:linear-gradient(90deg,#8EC95A,#639922)"></div></div>
+      <div class="lvl-stat" id="ls-adv">0 dari 11</div>
+    </div>
+  </div>
+
+  <!-- SHARE / EXPORT -->
+  <div class="share-section">
+    <div class="share-title">📤 Bagikan progresmu</div>
+    <div class="share-row">
+      <button class="share-btn" onclick="shareProgress()">📋 Salin ringkasan</button>
+      <button class="share-btn" onclick="shareWhatsApp()">💬 Kirim via WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <div class="footer-note">💾 Progress tersimpan otomatis di browser</div>
+    <button class="reset-btn" onclick="doReset()">Reset progress</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- MILESTONE MODAL -->
+<div class="milestone-overlay" id="milestone-overlay" onclick="closeMilestone()">
+  <div class="milestone-box" onclick="event.stopPropagation()">
+    <div class="confetti-wrap" id="confetti-wrap"></div>
+    <span class="milestone-star" id="ms-star">🌟</span>
+    <div class="milestone-title" id="ms-title">Selamat!</div>
+    <div class="milestone-sub" id="ms-sub">Kamu telah mencapai pencapaian baru.</div>
+    <button class="milestone-close" onclick="closeMilestone()">Alhamdulillah! ✨</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════════════════ DATA ═══ */
+const DATA = {
+  pillars:[
+    {id:'all',   label:'Semua',              cls:'all',    color:'#6B6B68'},
+    {id:'niat',  label:'Niat & Kepribadian', cls:'niat',   color:'#7F77DD'},
+    {id:'tegur', label:'Cara Menegur',       cls:'tegur',  color:'#1D9E75'},
+    {id:'dialog',label:'Dialog & Pertanyaan',cls:'dialog', color:'#EF9F27'},
+    {id:'metode',label:'Metode Mengajar',    cls:'metode', color:'#D85A30'},
+    {id:'waktu', label:'Waktu & Konteks',    cls:'waktu',  color:'#D4537E'},
+  ],
+  cps:[
+    {id:1,p:'niat',lv:'beg',t:'Luruskan niat sebelum menegur',h:'"Sesungguhnya amal itu tergantung niatnya." (HR. Bukhari-Muslim)',a:'Sebelum menegur siapapun hari ini, berhenti 10 detik dan tanya diri: apakah ini dari kasih sayang atau dari emosi? Jika emosi masih ada, tunda dulu.'},
+    {id:2,p:'niat',lv:'beg',t:'Bangun citra diri sebagai pendidik penuh kasih',h:'"Sesungguhnya aku diutus sebagai seorang guru." (HR. Ibnu Majah)',a:'Tuliskan 3 kualitas guru favorit Anda di masa lalu. Jadikan itu standar pribadi Anda mulai sekarang.'},
+    {id:3,p:'niat',lv:'beg',t:'Jauhkan sikap menggurui yang merendahkan',h:'"Allah tidak mengirimku untuk menyulitkan, melainkan sebagai pengajar yang memudahkan." (HR. Muslim)',a:'Rekam sesi mengajar atau menasihati Anda. Dengarkan ulang — adakah nada yang merendahkan? Identifikasi dan perbaiki.'},
+    {id:4,p:'niat',lv:'mid',t:'Jadikan keteladanan sebagai metode utama',h:'"Sesungguhnya pada diri Rasulullah terdapat suri teladan yang baik." (QS. Al-Ahzab: 21)',a:'Pilih 1 perilaku yang ingin Anda tanamkan pada murid atau anak. Praktikkan sendiri 7 hari berturut-turut sebelum memintanya dari mereka.'},
+    {id:5,p:'niat',lv:'adv',t:'Sempurnakan kepribadian lahir dan batin sebagai pendidik',h:'"Aku diutus untuk menyempurnakan akhlak yang mulia." (HR. Ahmad)',a:'Evaluasi mingguan: apakah cara berpakaian, berbicara, dan berperilaku Anda di luar kelas konsisten dengan yang Anda ajarkan di dalamnya?'},
+    {id:6,p:'tegur',lv:'beg',t:'Jangan pernah menegur di depan orang banyak',h:'"Barangsiapa menutup aib saudaranya, Allah akan menutupi aibnya di hari kiamat." (HR. Muslim)',a:'Buat aturan pribadi: semua teguran individual dilakukan empat mata. Jika sudah terlanjur di depan umum, minta maaf secara pribadi setelahnya.'},
+    {id:7,p:'tegur',lv:'beg',t:'Mulai dengan menyebut kebaikan orang sebelum mengoreksi',h:'Nabi SAW selalu memulai dengan hal yang menyenangkan hati sebelum meluruskan.',a:'Sebelum kritik apapun, sebutkan dulu 1-2 hal positif yang nyata dan tulus dari orang tersebut. Bukan basa-basi — temukan yang benar-benar ada.'},
+    {id:8,p:'tegur',lv:'beg',t:'Gunakan teguran tidak langsung (sindiran bijak)',h:'Nabi bersabda "Ada apa dengan orang-orang yang melakukan ini..." tanpa menyebut nama.',a:'Ketika ada kesalahan yang perlu diluruskan dalam kelompok, sampaikan secara umum: "Sebagian dari kita mungkin perlu memperhatikan..." bukan menunjuk.'},
+    {id:9,p:'tegur',lv:'beg',t:'Jangan pernah menegur saat sedang marah',h:'"Jangan marah." (Beliau ulangi tiga kali. HR. Bukhari)',a:'Terapkan aturan tunggu 10 menit: jika ada yang memancing emosi, jangan buka mulut selama 10 menit. Minum air, berdiri, baru bicara dengan tenang.'},
+    {id:10,p:'tegur',lv:'mid',t:'Gunakan bahasa "kita" bukan "kamu"',h:'Nabi SAW sering berkata "hendaklah kita..." untuk memasukkan dirinya dalam nasihat.',a:'Latihan: ubah "Kamu sering terlambat" menjadi "Kita perlu lebih disiplin soal waktu." Rasakan sendiri perbedaan respons yang muncul.'},
+    {id:11,p:'tegur',lv:'mid',t:'Sesuaikan gaya teguran dengan karakter setiap orang',h:'Nabi memperlakukan tiap sahabat sesuai karakternya — keras kepada yang butuh, lembut kepada yang rapuh.',a:'Kenali 3 tipe orang di lingkungan Anda: sensitif, cuek, dan keras kepala. Rancang pendekatan berbeda untuk masing-masing karakter.'},
+    {id:12,p:'tegur',lv:'mid',t:'Tunjukkan bahwa teguran lahir dari kasih sayang',h:'"Tidak ada dua orang yang saling mencintai karena Allah, kecuali yang terbaik adalah yang paling kuat cintanya." (HR. Tirmidzi)',a:'Setelah menegur, tanyakan langsung: "Apakah kamu tahu kenapa saya katakan ini?" Pastikan mereka paham ini bukan serangan pribadi.'},
+    {id:13,p:'tegur',lv:'mid',t:'Berikan solusi, bukan hanya kritik',h:'Nabi tidak pernah menegur tanpa memberikan arahan yang benar sebagai gantinya.',a:'Gunakan format tiga langkah: (1) Apa yang perlu diperbaiki, (2) Mengapa ini penting, (3) Bagaimana cara yang benar. Latih hingga menjadi kebiasaan.'},
+    {id:14,p:'tegur',lv:'adv',t:'Beri ruang bagi orang yang ditegur untuk menjelaskan diri',h:'Nabi SAW selalu mendengar penjelasan sahabat sebelum memutuskan sikap.',a:'Setelah menyampaikan keberatan, diam dan beri waktu minimal 30 detik untuk respons. Jangan mengisi keheningan — biarkan mereka berbicara dulu.'},
+    {id:15,p:'tegur',lv:'adv',t:'Gunakan ekspresi wajah dan tatapan sebagai teguran tanpa kata',h:'Para sahabat menceritakan bagaimana tatapan Nabi SAW lebih berat dari kata-kata.',a:'Latih tatapan serius di cermin: kontak mata langsung, ekspresi tenang tapi tegas. Gunakan ini sebelum kata-kata keluar — sering lebih efektif.'},
+    {id:16,p:'dialog',lv:'beg',t:'Mulai dengan pertanyaan, bukan pernyataan',h:'"Tahukah kalian apa itu ghibah?" — Nabi bertanya sebelum menjelaskan. (HR. Muslim)',a:'Ganti 3 pernyataan pembuka hari ini dengan pertanyaan. Bukan "Sholat itu wajib" tapi "Mengapa menurut kalian Allah mewajibkan sholat?"'},
+    {id:17,p:'dialog',lv:'beg',t:'Beri jeda setelah bertanya — jangan isi keheningan',h:'Nabi SAW tidak terburu-buru mengisi keheningan setelah mengajukan pertanyaan.',a:'Hitung dalam hati 1 hingga 5 setelah bertanya sebelum berbicara lagi. Jeda ini memberi ruang bagi orang untuk berpikir dan menjawab dengan sungguh.'},
+    {id:18,p:'dialog',lv:'beg',t:'Ulangi pertanyaan murid sebelum menjawabnya',h:'Nabi SAW sering mengulangi pertanyaan yang datang kepadanya sebelum memberikan jawaban.',a:'Latih teknik ini: "Pertanyaan yang kamu ajukan adalah..." — ini memastikan pemahaman Anda tepat dan memberi waktu untuk menyusun jawaban terbaik.'},
+    {id:19,p:'dialog',lv:'mid',t:'Libatkan orang lain dalam menjawab pertanyaan',h:'Nabi SAW kadang bertanya kepada sahabat yang lain: "Apa pendapat kalian?" sebelum beliau sendiri menjawab.',a:'Saat ada pertanyaan masuk, sebelum menjawab, lempar ke peserta lain dulu: "Adakah yang ingin mencoba menjawab ini?" Ini melatih berpikir aktif.'},
+    {id:20,p:'dialog',lv:'mid',t:'Gunakan analogi dan perumpamaan yang konkret',h:'"Perumpamaan sholat lima waktu seperti sungai yang mengalir di depan rumahmu..." (HR. Muslim)',a:'Untuk setiap konsep abstrak yang Anda ajarkan, siapkan 1 analogi dari kehidupan sehari-hari. Mulai bangun "bank analogi" pribadi Anda hari ini.'},
+    {id:21,p:'dialog',lv:'mid',t:'Ajukan pertanyaan retoris untuk membangkitkan kesadaran',h:'"Apakah kamu rela jika ibumu diperlakukan demikian?" — Nabi membimbing pemuda berpikir sendiri. (HR. Ahmad)',a:'Saat menegur, gunakan: "Bagaimana perasaanmu jika kamu ada di posisi orang itu?" Tanyakan sebelum menyampaikan penilaian apapun.'},
+    {id:22,p:'dialog',lv:'adv',t:'Bimbing orang menemukan kesimpulan sendiri melalui dialog',h:'Nabi memandu pemuda yang minta izin berzina dengan serangkaian pertanyaan hingga ia sendiri yang berubah.',a:'Rancang 3-5 pertanyaan berurutan yang mengarahkan — bukan memberitahu langsung. Ini butuh persiapan matang tapi hasilnya jauh lebih kuat.'},
+    {id:23,p:'dialog',lv:'adv',t:'Gunakan kisah nyata sebagai cermin koreksi',h:'Nabi SAW menggunakan kisah umat terdahulu untuk menyampaikan pelajaran moral tanpa menyinggung.',a:'Siapkan 3 kisah nyata yang relevan dengan kesalahan umum di lingkungan Anda. Kisah yang tepat bisa lebih menusuk hati dari teguran langsung.'},
+    {id:24,p:'metode',lv:'beg',t:'Ajarkan hal terpenting terlebih dahulu',h:'"Mulailah dengan yang paling penting, kemudian yang penting." (HR. Bukhari)',a:'Setiap sesi, tuliskan: satu hal paling penting yang ingin lawan bicara bawa pulang adalah... Fokuskan seluruh energi ke satu poin itu.'},
+    {id:25,p:'metode',lv:'beg',t:'Ajarkan secara bertahap, jangan sekaligus',h:'"Sahabat kami tidak melewati 10 ayat sebelum memahami makna dan mengamalkannya." (riwayat Ibnu Masud)',a:'Bagi materi menjadi tahapan kecil yang terasa mudah dicapai. Pastikan setiap tahap benar-benar dipahami sebelum lanjut ke bagian berikutnya.'},
+    {id:26,p:'metode',lv:'beg',t:'Ulangi poin penting minimal tiga kali dengan cara berbeda',h:'Nabi SAW biasa mengulang pernyataan penting tiga kali agar tertanam dalam ingatan pendengar.',a:'Sampaikan poin kunci: pertama secara langsung, kedua melalui contoh nyata, ketiga minta orang tersebut merangkum dengan kata-katanya sendiri.'},
+    {id:27,p:'metode',lv:'mid',t:'Gabungkan teori dengan praktik langsung di tempat',h:'Nabi mengajarkan wudhu sambil mempraktikkannya; sholat sambil menunjukkan gerakannya.',a:'Untuk setiap konsep yang diajarkan, rancang 1 aktivitas praktik yang bisa dilakukan saat itu juga — bukan hanya dipikirkan atau dicatat.'},
+    {id:28,p:'metode',lv:'mid',t:'Gunakan visualisasi dan gambaran fisik',h:'Nabi menggambar garis di tanah untuk menjelaskan konsep jalan hidup dan berbagai godaannya. (HR. Ahmad)',a:'Siapkan spidol atau papan setiap kali mengajar. Ketika menjelaskan hubungan antar konsep, gambarkan — jangan hanya diucapkan.'},
+    {id:29,p:'metode',lv:'mid',t:'Manfaatkan momen spontan sebagai kesempatan mengajar',h:'Nabi memanfaatkan momen matahari terbenam, perjalanan bersama, hingga saat makan untuk menyampaikan pelajaran.',a:'Latih diri melihat pelajaran di balik kejadian sehari-hari. Saat ada peristiwa di sekitar, tanyakan: apa yang bisa kita pelajari dari ini?'},
+    {id:30,p:'metode',lv:'adv',t:'Sesuaikan bahasa dan gaya dengan tingkat pemahaman audiens',h:'"Berbicaralah kepada orang sesuai dengan kadar akal mereka." (Atsar dari Ali bin Abi Thalib RA)',a:'Sebelum berbicara, identifikasi: apa yang sudah diketahui audiens? Apa yang belum? Mulai selalu dari yang sudah mereka ketahui lalu bangun di atasnya.'},
+    {id:31,p:'metode',lv:'adv',t:'Dokumentasikan ilmu dan pengajaran secara tertulis',h:'Nabi memiliki lebih dari 15 juru tulis yang mendokumentasikan wahyu dan surat-surat dakwah.',a:'Mulai catatan digital atau fisik dari setiap sesi: apa yang berhasil, apa yang tidak, apa yang perlu diperbaiki pada sesi berikutnya.'},
+    {id:32,p:'metode',lv:'adv',t:'Jadikan seluruh pribadi sebagai media pengajaran',h:'Beliau adalah pendidik melalui keseluruhan pribadinya — penampilan, gerak, ucapan, dan bahkan diamnya.',a:'Evaluasi: apakah cara berpakaian, berjalan, duduk, dan diam Anda selaras dengan nilai yang Anda ajarkan? Minta umpan balik jujur dari orang terdekat.'},
+    {id:33,p:'waktu',lv:'beg',t:'Pilih waktu yang tepat — bukan saat lelah atau sibuk',h:'Nabi tidak mendatangi sahabat di waktu mereka lelah atau sibuk untuk menyampaikan nasihat penting.',a:'Buat aturan: nasihat penting disampaikan saat kondisi keduanya tenang dan fokus. Jika salah satu sedang tergesa, jadwalkan ulang.'},
+    {id:34,p:'waktu',lv:'beg',t:'Batasi frekuensi nasihat agar tidak membosankan',h:'"Nabi memilih hari-hari tertentu untuk menasihati kami agar kami tidak bosan." (HR. Bukhari)',a:'Batasi nasihat besar maksimal 1 kali seminggu per orang. Terlalu sering nasihat = tidak lagi didengar. Kualitas jauh lebih penting dari kuantitas.'},
+    {id:35,p:'waktu',lv:'mid',t:'Selesaikan yang sedang berlangsung sebelum pindah topik',h:'Nabi tidak memotong pelajaran yang sedang berlangsung ketika ada yang bertanya soal kiamat — beliau selesaikan dulu.',a:'Latih diri menyelesaikan satu pembahasan sebelum pindah ke pertanyaan baru. Katakan: "Sebentar, kita selesaikan ini dulu, baru kita jawab pertanyaanmu."'},
+    {id:36,p:'waktu',lv:'mid',t:'Sisipkan variasi dan humor ringan agar tidak monoton',h:'Nabi kadang bercanda di tengah pengajaran untuk menyegarkan suasana dan membangun kedekatan.',a:'Dalam sesi panjang, sisipkan momen ringan yang relevan setiap 20-25 menit: cerita ringan, pertanyaan menggelitik, atau jeda pendek.'},
+    {id:37,p:'waktu',lv:'mid',t:'Pantau bahasa tubuh — apakah orang benar-benar menyerap?',h:'Para sahabat menceritakan bagaimana Nabi SAW sangat memperhatikan kondisi orang yang belajar kepadanya.',a:'Biasakan scan ruangan setiap 5 menit: ekspresi wajah, posisi tubuh, arah pandangan. Jika ada yang hilang fokus, ubah metode atau pendekatan.'},
+    {id:38,p:'waktu',lv:'adv',t:'Akhiri setiap sesi dengan ringkasan dan pertanyaan penutup',h:'Nabi biasa mengakhiri dengan kalimat pengingat yang ringkas dan kuat yang mudah diingat.',a:'Akhiri setiap sesi dengan: "Satu hal apa yang paling bermakna bagimu hari ini?" Pertanyaan ini mengkristalkan pembelajaran dan memberi kesan mendalam.'},
+    {id:39,p:'waktu',lv:'adv',t:'Tindak lanjuti setelah menegur — jangan dibiarkan menggantung',h:'Nabi SAW selalu memantau perkembangan orang yang beliau nasihati.',a:'Setelah menegur atau menasihati seseorang, jadwalkan check-in 1 minggu kemudian. Ini menunjukkan bahwa Anda menegur karena peduli, bukan melepas tanggung jawab.'},
+    {id:40,p:'waktu',lv:'adv',t:'Doakan orang yang Anda tegur atau didik',h:'Nabi SAW selalu menutup teguran dengan doa tulus untuk kebaikan orang yang ditegur.',a:'Jadikan kebiasaan: setelah menegur seseorang, doakan mereka secara diam-diam. Ini mengubah energi dari penghakiman menjadi kasih sayang yang tulus.'},
+  ]
+};
+
+const RANKS = [
+  {min:0,  label:'Mulai perjalananmu',        star:'🌙'},
+  {min:1,  label:'Pelajar yang bersemangat',  star:'📖'},
+  {min:8,  label:'Murid yang tekun',          star:'🌿'},
+  {min:16, label:'Pendidik yang berkembang',  star:'🌳'},
+  {min:24, label:'Guru yang bijaksana',       star:'⭐'},
+  {min:32, label:'Meneladani Sang Guru Agung',star:'🌟'},
+  {min:40, label:'Pewaris metode Nabi SAW',   star:'👑'},
+];
+
+const MILESTONES = [
+  {count:1,  star:'🌱', title:'Langkah Pertama!', sub:'Satu langkah kecil dari seorang pendidik adalah lompatan besar bagi muridnya. Teruskan!'},
+  {count:5,  star:'🔥', title:'Mulai Terasa!', sub:'Lima metode selesai. Kamu mulai membangun kebiasaan seorang guru sejati.'},
+  {count:10, star:'🌿', title:'Satu Perempat Jalan!', sub:'Sepuluh metode dikuasai. Nabi SAW pun memulai dengan satu langkah demi satu langkah.'},
+  {count:20, star:'🌳', title:'Setengah Perjalanan!', sub:'Luar biasa! 20 metode telah kamu praktikkan. Kamu sedang berproses menjadi guru yang bijaksana.'},
+  {count:32, star:'⭐', title:'Hampir Sempurna!', sub:'32 metode dikuasai. Ilmu yang kamu miliki sudah setara dengan para pendidik yang berpengalaman.'},
+  {count:40, star:'👑', title:'Selamat, Pewaris Metode Nabi!', sub:'Kamu telah menyelesaikan seluruh 40 metode! Semoga menjadi guru yang meneladani Rasulullah SAW.'},
+];
+
+const PILLAR_MILESTONES = {
+  niat:   {star:'💜', title:'Pilar Niat Selesai!', sub:'Niat yang lurus adalah fondasi segala kebaikan. Pilar Niat & Kepribadian telah kamu kuasai!'},
+  tegur:  {star:'💚', title:'Pilar Menegur Selesai!', sub:'Menegur dengan hikmah adalah seni yang jarang dikuasai. Kamu telah memilikinya!'},
+  dialog: {star:'💛', title:'Pilar Dialog Selesai!', sub:'Pertanyaan yang tepat lebih kuat dari ceramah panjang. Pilar Dialog telah kamu taklukkan!'},
+  metode: {star:'🧡', title:'Pilar Metode Selesai!', sub:'Metode yang beragam membuat ilmu mudah diserap. Kamu kini memiliki arsenal pengajaran yang lengkap!'},
+  waktu:  {star:'🌸', title:'Pilar Waktu Selesai!', sub:'Hikmah tahu kapan berbicara dan kapan diam. Pilar Waktu & Konteks telah kamu kuasai!'},
+};
+
+const DAILY_QUOTES = [
+  {text:'"Sesungguhnya aku diutus sebagai seorang guru."', src:'HR. Ibnu Majah'},
+  {text:'"Jangan marah, jangan marah, jangan marah."', src:'HR. Bukhari — Nabi SAW berwasiat tiga kali'},
+  {text:'"Berbicaralah kepada orang sesuai dengan kadar akal mereka."', src:'Atsar Ali bin Abi Thalib RA'},
+  {text:'"Sampaikanlah dariku walau satu ayat."', src:'HR. Bukhari'},
+  {text:'"Sebaik-baik manusia adalah yang paling bermanfaat bagi manusia lainnya."', src:'HR. Ahmad'},
+  {text:'"Ilmu itu diraih dengan belajar, dan kesabaran itu diraih dengan berlatih sabar."', src:'Atsar Ibnu Masud RA'},
+  {text:'"Barangsiapa menunjuki kepada kebaikan, maka ia mendapat pahala seperti yang melakukannya."', src:'HR. Muslim'},
+];
+
+const cardCls   = {niat:'niat-card',   tegur:'tegur-card',   dialog:'dialog-card',   metode:'metode-card',   waktu:'waktu-card'};
+const detailCls = {niat:'niat-detail', tegur:'tegur-detail', dialog:'dialog-detail', metode:'metode-detail', waktu:'waktu-detail'};
+const lvLabel   = {beg:'Pemula',       mid:'Menengah',        adv:'Mahir'};
+const lvChip    = {beg:'lvl-beg',      mid:'lvl-mid',         adv:'lvl-adv'};
+const pillarColors = {niat:'#7F77DD', tegur:'#1D9E75', dialog:'#EF9F27', metode:'#D85A30', waktu:'#D4537E'};
+
+let state        = {};
+let bookmarks    = {};
+let notes        = {};
+let activePillar = 'all';
+let openCard     = null;
+let searchQuery  = '';
+let quoteIndex   = 0;
+let shownOnboard = false;
+let triggeredMilestones = {};
+
+try {
+  const s = JSON.parse(localStorage.getItem('rasul_v3') || '{}');
+  state      = s.state      || {};
+  bookmarks  = s.bookmarks  || {};
+  notes      = s.notes      || {};
+  shownOnboard = s.shownOnboard || false;
+  triggeredMilestones = s.triggeredMilestones || {};
+} catch(e){}
+
+function save() {
+  try { localStorage.setItem('rasul_v3', JSON.stringify({state, bookmarks, notes, shownOnboard, triggeredMilestones})); } catch(e){}
+}
+
+/* ── ONBOARDING ─────────────────────────────────── */
+function dismissOnboard() {
+  shownOnboard = true; save();
+  document.getElementById('onboard-banner').style.display = 'none';
+}
+if (shownOnboard) document.getElementById('onboard-banner').style.display = 'none';
+
+/* ── DAILY QUOTE ─────────────────────────────────── */
+function setQuote() {
+  const q = DAILY_QUOTES[quoteIndex % DAILY_QUOTES.length];
+  document.getElementById('daily-quote-text').textContent = q.text;
+  document.getElementById('daily-quote-src').textContent = '— ' + q.src;
+}
+function rotateQuote() {
+  quoteIndex = (quoteIndex + 1) % DAILY_QUOTES.length;
+  setQuote();
+}
+quoteIndex = new Date().getDay() % DAILY_QUOTES.length;
+setQuote();
+
+/* ── TOAST ───────────────────────────────────────── */
+let toastTimer;
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove('show'), 2400);
+}
+
+/* ── MILESTONE MODAL ─────────────────────────────── */
+function spawnConfetti() {
+  const wrap = document.getElementById('confetti-wrap');
+  wrap.innerHTML = '';
+  const colors = ['#9FE1CB','#FAC775','#F4C0D1','#fff','#C4C0F1','#F0997B'];
+  for (let i = 0; i < 30; i++) {
+    const d = document.createElement('div');
+    d.className = 'confetti-dot';
+    d.style.cssText = `
+      left:${Math.random()*100}%;
+      top:${Math.random()*20}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      width:${6+Math.random()*6}px;
+      height:${6+Math.random()*6}px;
+      border-radius:${Math.random()>0.5?'50%':'3px'};
+      animation-duration:${1.2+Math.random()*1.8}s;
+      animation-delay:${Math.random()*0.4}s;
+    `;
+    wrap.appendChild(d);
+  }
+}
+function showMilestone(star, title, sub) {
+  document.getElementById('ms-star').textContent = star;
+  document.getElementById('ms-title').textContent = title;
+  document.getElementById('ms-sub').textContent = sub;
+  spawnConfetti();
+  document.getElementById('milestone-overlay').classList.add('show');
+}
+function closeMilestone() {
+  document.getElementById('milestone-overlay').classList.remove('show');
+}
+
+function checkMilestones(prevDone, newDone, changedPillar) {
+  // Count milestones
+  MILESTONES.forEach(m => {
+    if (newDone >= m.count && prevDone < m.count && !triggeredMilestones['c_'+m.count]) {
+      triggeredMilestones['c_'+m.count] = true;
+      save();
+      setTimeout(() => showMilestone(m.star, m.title, m.sub), 400);
+      return;
+    }
+  });
+  // Pillar complete
+  if (changedPillar && PILLAR_MILESTONES[changedPillar]) {
+    const items = DATA.cps.filter(c => c.p === changedPillar);
+    const done  = items.filter(c => state[c.id]).length;
+    if (done === items.length && !triggeredMilestones['p_'+changedPillar]) {
+      triggeredMilestones['p_'+changedPillar] = true;
+      save();
+      const pm = PILLAR_MILESTONES[changedPillar];
+      setTimeout(() => showMilestone(pm.star, pm.title, pm.sub), 400);
+    }
+  }
+}
+
+/* ── RESET ───────────────────────────────────────── */
+function doReset() {
+  if (confirm('Reset semua progress, catatan, dan bookmark?')) {
+    state = {}; bookmarks = {}; notes = {}; triggeredMilestones = {};
+    save(); renderAll();
+    showToast('Progress direset ✓');
+  }
+}
+
+/* ── COUNTS ──────────────────────────────────────── */
+function counts() {
+  let b=0,m=0,a=0,bd=0,md=0,ad=0;
+  DATA.cps.forEach(c => {
+    if(c.lv==='beg'){b++;if(state[c.id])bd++;}
+    if(c.lv==='mid'){m++;if(state[c.id])md++;}
+    if(c.lv==='adv'){a++;if(state[c.id])ad++;}
+  });
+  return {b,m,a,bd,md,ad};
+}
+
+/* ── STATS ───────────────────────────────────────── */
+function updateStats() {
+  const done  = Object.values(state).filter(Boolean).length;
+  const total = 40;
+  const pct   = Math.round(done / total * 100);
+  document.getElementById('xp-fill').style.width = pct + '%';
+  document.getElementById('xp-pct').textContent  = pct + '%';
+
+  const rank     = RANKS.slice().reverse().find(r => done >= r.min);
+  const nextRank = RANKS.find(r => r.min > done);
+  document.getElementById('rank-text').textContent = rank.star + ' ' + rank.label;
+
+  if (nextRank) {
+    const needed = nextRank.min - done;
+    document.getElementById('xp-next-rank').textContent =
+      `${needed} metode lagi untuk "${nextRank.label}" ${nextRank.star}`;
+  } else {
+    document.getElementById('xp-next-rank').textContent = '🎉 Kamu telah mencapai rank tertinggi!';
+  }
+
+  document.getElementById('st-all').textContent = done + '/' + total;
+  const {b,m,a,bd,md,ad} = counts();
+  document.getElementById('st-beg').textContent = bd + '/' + b;
+  document.getElementById('st-mid').textContent = md + '/' + m;
+  document.getElementById('st-adv').textContent = ad + '/' + a;
+  document.getElementById('lf-beg').style.width = Math.round(bd/b*100) + '%';
+  document.getElementById('lf-mid').style.width = Math.round(md/m*100) + '%';
+  document.getElementById('lf-adv').style.width = Math.round(ad/a*100) + '%';
+  document.getElementById('ls-beg').textContent = bd + ' dari ' + b;
+  document.getElementById('ls-mid').textContent = md + ' dari ' + m;
+  document.getElementById('ls-adv').textContent = ad + ' dari ' + a;
+}
+
+/* ── PILLAR PILLS ─────────────────────────────────── */
+function buildPillars() {
+  const row = document.getElementById('pillar-row');
+  row.innerHTML = '';
+  DATA.pillars.forEach(p => {
+    const btn = document.createElement('button');
+    btn.className = 'pill pill-' + p.cls + (activePillar === p.id ? ' active-pill' : '');
+    btn.textContent = p.label;
+    btn.onclick = () => { activePillar = p.id; buildPillars(); renderContent(); };
+    row.appendChild(btn);
+  });
+}
+
+/* ── SEARCH ──────────────────────────────────────── */
+function onSearch() {
+  searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+  const btn = document.getElementById('search-clear');
+  searchQuery ? btn.classList.add('visible') : btn.classList.remove('visible');
+  renderContent();
+}
+function clearSearch() {
+  document.getElementById('search-input').value = '';
+  searchQuery = '';
+  document.getElementById('search-clear').classList.remove('visible');
+  renderContent();
+}
+function highlight(text, query) {
+  if (!query) return text;
+  const re = new RegExp('(' + query.replace(/[.*+?^${}()|[\]\\]/g,'\\$&') + ')', 'gi');
+  return text.replace(re, '<mark>$1</mark>');
+}
+function matchesSearch(cp) {
+  if (!searchQuery) return true;
+  return (
+    cp.t.toLowerCase().includes(searchQuery) ||
+    cp.h.toLowerCase().includes(searchQuery) ||
+    cp.a.toLowerCase().includes(searchQuery)
+  );
+}
+
+/* ── BOOKMARK / FOCUS ────────────────────────────── */
+function toggleBookmark(id, e) {
+  e.stopPropagation();
+  bookmarks[id] = !bookmarks[id];
+  if (!bookmarks[id]) delete bookmarks[id];
+  save();
+  renderFocus();
+  renderContent();
+}
+function removeFocus(id) {
+  delete bookmarks[id];
+  save();
+  renderFocus();
+  renderContent();
+}
+function renderFocus() {
+  const sec   = document.getElementById('focus-section');
+  const list  = document.getElementById('focus-list');
+  const items = DATA.cps.filter(c => bookmarks[c.id]);
+  list.innerHTML = '';
+  if (!items.length) { sec.classList.remove('has-items'); return; }
+  sec.classList.add('has-items');
+  items.forEach(cp => {
+    const row = document.createElement('div');
+    row.className = 'focus-card';
+    const col = pillarColors[cp.p] || '#888';
+    row.innerHTML = `
+      <div class="focus-card-text">${cp.t}</div>
+      <div class="focus-card-pill" style="background:${col}22;color:${col};border:1px solid ${col}44">${lvLabel[cp.lv]}</div>
+      <button class="focus-remove" onclick="removeFocus(${cp.id})" title="Hapus dari fokus">×</button>
+    `;
+    list.appendChild(row);
+  });
+}
+
+/* ── NOTES ───────────────────────────────────────── */
+function saveNote(id) {
+  const el = document.getElementById('note-' + id);
+  if (!el) return;
+  const val = el.value.trim();
+  if (val) notes[id] = val;
+  else delete notes[id];
+  save();
+}
+
+/* ── TOGGLE DONE ─────────────────────────────────── */
+function toggleDone(id, e) {
+  e.stopPropagation();
+  const prevDone = Object.values(state).filter(Boolean).length;
+  state[id] = !state[id];
+  save();
+  const newDone = Object.values(state).filter(Boolean).length;
+  const cp = DATA.cps.find(c => c.id === id);
+  if (state[id]) {
+    showToast('✅ Metode #' + String(id).padStart(2,'0') + ' ditandai selesai!');
+    checkMilestones(prevDone, newDone, cp ? cp.p : null);
+    openCard = null;
+  } else {
+    showToast('↩️ Metode #' + String(id).padStart(2,'0') + ' dibatalkan.');
+  }
+  renderAll();
+}
+
+/* ── TOGGLE CARD ─────────────────────────────────── */
+function toggleCard(id) {
+  openCard = (openCard === id) ? null : id;
+  renderContent();
+}
+
+/* ── RENDER CONTENT ──────────────────────────────── */
+function renderContent() {
+  const con = document.getElementById('main-content');
+  con.innerHTML = '';
+
+  const shownPillars = activePillar === 'all'
+    ? DATA.pillars.filter(p => p.id !== 'all')
+    : DATA.pillars.filter(p => p.id === activePillar);
+
+  let totalShown = 0;
+
+  shownPillars.forEach(pillar => {
+    let items = DATA.cps.filter(c => c.p === pillar.id);
+    if (searchQuery) items = items.filter(matchesSearch);
+    if (!items.length) return;
+
+    totalShown += items.length;
+    const allItems = DATA.cps.filter(c => c.p === pillar.id);
+    const done     = allItems.filter(c => state[c.id]).length;
+    const pct      = Math.round(done / allItems.length * 100);
+    const allDone  = done === allItems.length;
+
+    const sec = document.createElement('div');
+    sec.className = 'section-wrap';
+    sec.innerHTML = `
+      <div class="section-head">
+        <div class="section-dot" style="background:${pillar.color}"></div>
+        <div class="section-name">${pillar.label}</div>
+        <div class="section-count">${done}/${allItems.length}</div>
+        ${allDone ? '<div class="section-complete-badge">✓ Selesai!</div>' : `<div class="section-bar"><div class="section-fill" style="width:${pct}%;background:${pillar.color}"></div></div>`}
+      </div>`;
+
+    items.forEach(cp => {
+      const isDone   = !!state[cp.id];
+      const isOpen   = openCard === cp.id;
+      const isBookmarked = !!bookmarks[cp.id];
+      const cc       = cardCls[cp.p];
+      const dc       = detailCls[cp.p];
+
+      const card = document.createElement('div');
+      card.className = 'cp-card ' + cc + (isDone ? ' done-card' : '') + (isOpen ? ' state-open' : '') + (isBookmarked ? ' bookmarked-card' : '');
+
+      const checkInner = isDone
+        ? `<svg class="check-svg" viewBox="0 0 14 14" fill="none"><path d="M2.5 7l3.5 3.5 5.5-5.5"/></svg>`
+        : '';
+
+      const titleHtml = highlight(cp.t, searchQuery);
+
+      card.innerHTML = `
+        <div class="cp-top">
+          <div class="cp-check">${checkInner}</div>
+          <div class="cp-body">
+            <div class="cp-meta-row">
+              <span class="cp-num">#${String(cp.id).padStart(2,'0')}</span>
+              <span class="lvl-chip ${lvChip[cp.lv]}">${lvLabel[cp.lv]}</span>
+            </div>
+            <div class="cp-title">${titleHtml}</div>
+          </div>
+          <div class="cp-actions">
+            <button class="bookmark-btn ${isBookmarked ? 'active' : ''}" onclick="toggleBookmark(${cp.id},event)" title="${isBookmarked ? 'Hapus dari fokus' : 'Tambah ke fokus hari ini'}">
+              ${isBookmarked ? '🔖' : '🏷️'}
+            </button>
+          </div>
+        </div>`;
+
+      card.onclick = () => toggleCard(cp.id);
+      sec.appendChild(card);
+
+      if (isOpen) {
+        const detail = document.createElement('div');
+        detail.className = 'cp-detail ' + dc + (isDone ? ' done-card' : '');
+        const hadisHtml  = highlight(cp.h, searchQuery);
+        const actionHtml = highlight(cp.a, searchQuery);
+        const savedNote  = notes[cp.id] || '';
+
+        detail.innerHTML = `
+          <div class="cp-divider"></div>
+          <div class="hadis-block">
+            <div class="hadis-icon">📜</div>
+            <div class="cp-hadis">${hadisHtml}</div>
+          </div>
+          <div class="action-box">
+            <div class="action-label">⚡ Aksi Praktis</div>
+            <div class="action-text">${actionHtml}</div>
+          </div>
+          <div class="notes-box">
+            <div class="notes-label">📝 Catatanku</div>
+            <textarea class="notes-textarea" id="note-${cp.id}" placeholder="Tulis pengalaman, refleksi, atau rencana praktikmu di sini…" oninput="saveNote(${cp.id})" onclick="event.stopPropagation()">${savedNote}</textarea>
+          </div>
+          <div class="detail-bottom">
+            ${isDone
+              ? `<button class="mark-btn" onclick="toggleDone(${cp.id},event)">✓ Sudah dipraktikkan</button>
+                 <button class="undo-btn" onclick="toggleDone(${cp.id},event)">↩ Batalkan</button>`
+              : `<button class="mark-btn" onclick="toggleDone(${cp.id},event)">✓ Tandai sudah dipraktikkan</button>`
+            }
+          </div>`;
+
+        sec.appendChild(detail);
+      }
+    });
+
+    con.appendChild(sec);
+  });
+
+  if (searchQuery && totalShown === 0) {
+    con.innerHTML = `<div class="empty-state">
+      <div class="empty-state-icon">🔍</div>
+      <div class="empty-state-text">Tidak ada metode yang cocok dengan "<strong>${searchQuery}</strong>"</div>
+    </div>`;
+  }
+}
+
+/* ── SHARE ───────────────────────────────────────── */
+function buildShareText() {
+  const done  = Object.values(state).filter(Boolean).length;
+  const pct   = Math.round(done/40*100);
+  const rank  = RANKS.slice().reverse().find(r => done >= r.min);
+  let text    = `📖 Ar-Rasul Al-Mu'allim — Skill Tracker\n`;
+  text       += `${rank.star} Rank: ${rank.label}\n`;
+  text       += `✅ Progress: ${done}/40 metode (${pct}%)\n\n`;
+  const doneItems = DATA.cps.filter(c => state[c.id]);
+  if (doneItems.length) {
+    text += `Metode yang sudah dipraktikkan:\n`;
+    doneItems.forEach(c => { text += `• #${String(c.id).padStart(2,'0')} ${c.t}\n`; });
+  }
+  return text;
+}
+function shareProgress() {
+  const text = buildShareText();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(text).then(() => showToast('📋 Ringkasan disalin!'));
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    showToast('📋 Ringkasan disalin!');
+  }
+}
+function shareWhatsApp() {
+  const text = buildShareText();
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+/* ── RENDER ALL ──────────────────────────────────── */
+function renderAll() {
+  updateStats();
+  renderFocus();
+  renderContent();
+}
+
+buildPillars();
+renderAll();
+</script>
+</body>
+</html>
